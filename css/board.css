@@ -1,0 +1,209 @@
+.board-shell {
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  aspect-ratio: 1 / 1;
+  border: 2px solid var(--bg-dark);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-surface);
+  user-select: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--board-size, 8), 1fr);
+  grid-template-rows: repeat(var(--board-size, 8), 1fr);
+  width: 100%;
+  height: 100%;
+}
+
+.board-sq {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.board-sq.light {
+  background: var(--sq-light);
+}
+
+.board-sq.dark {
+  background: var(--sq-dark);
+}
+
+.board-sq.selected {
+  box-shadow: inset 0 0 0 3px var(--bg-dark);
+}
+
+.board-sq.last-move::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sq-last-move);
+  pointer-events: none;
+}
+
+.board-sq.highlight::before {
+  content: "";
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: var(--sq-hint);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.board-sq.quadrant-tint-1 { box-shadow: inset 0 0 0 1px rgba(24, 24, 23, 0.16); }
+
+/* Разделитель 4 квадрантов Колтановского */
+.board-quadrants-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.board-quadrants-overlay::before,
+.board-quadrants-overlay::after {
+  content: "";
+  position: absolute;
+  background: rgba(24, 24, 23, 0.45);
+}
+
+.board-quadrants-overlay::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-1px);
+}
+
+.board-quadrants-overlay::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-1px);
+}
+
+/* Координаты на краях клеток */
+.sq-coord-file,
+.sq-coord-rank {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sq-coord-file {
+  right: 3px;
+  bottom: 2px;
+}
+
+.sq-coord-rank {
+  left: 3px;
+  top: 2px;
+}
+
+.board-sq.light .sq-coord-file,
+.board-sq.light .sq-coord-rank {
+  color: #6b6b64;
+}
+
+.board-sq.dark .sq-coord-file,
+.board-sq.dark .sq-coord-rank {
+  color: #f4f4f0;
+}
+
+/* Фигуры и режимы видимости */
+.piece-wrap {
+  width: 82%;
+  height: 82%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: opacity 0.45s ease, filter 0.45s ease, transform 0.16s ease;
+  pointer-events: none;
+}
+
+.board-shell.mode-ghost .piece-wrap {
+  opacity: 0.22;
+}
+
+.board-shell.mode-fog .piece-wrap {
+  opacity: 0;
+  filter: blur(8px);
+}
+
+.board-shell.mode-empty .piece-wrap,
+.piece-wrap.piece-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Слой SVG стрелок маршрута */
+.board-arrows-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Всплывающая панель выбора превращения */
+.promo-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 24, 23, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.promo-dialog {
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-dark);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  gap: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+.promo-choice {
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-app);
+  cursor: pointer;
+  padding: 6px;
+}
+
+.promo-choice:hover {
+  border-color: var(--bg-dark);
+  background: var(--bg-surface);
+}
+
+/* Тепловая карта на мини-доске */
+.heat-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  z-index: 3;
+}

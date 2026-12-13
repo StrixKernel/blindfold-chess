@@ -1,0 +1,24 @@
+{
+  "name": "Самоучитель игры вслепую",
+  "short_name": "Самоучитель",
+  "description": "Пошаговый самоучитель для освоения игры в шахматы вслепую",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f5f3",
+  "theme_color": "#1c1c1a",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

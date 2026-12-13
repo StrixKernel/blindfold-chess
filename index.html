@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5f3">
+  <title>Самоучитель игры вслепую</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/board.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" aria-label="Навигация">
+      <div class="brand">
+        <div class="brand-mark"><img src="logo.png" alt="Символ шахмат вслепую"></div>
+        <div class="brand-title" style="line-height:1.2;">Самоучитель игры вслепую</div>
+      </div>
+
+      <div class="sidebar-readiness">
+        <div class="readiness-row">
+          <span id="sidebar-rank">Новичок</span>
+          <strong id="sidebar-pct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="sidebar-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="nav-list"></nav>
+
+      <div class="sidebar-footer">
+        <div class="between" style="font-size:13px;">
+          <span class="muted">Звук (SFX)</span>
+          <button id="toggle-sfx" type="button" class="btn btn-sm">Вкл</button>
+        </div>
+        <div class="between" style="font-size:13px;">
+          <span class="muted">Озвучка (TTS)</span>
+          <button id="toggle-tts" type="button" class="btn btn-sm">Вкл</button>
+        </div>
+        <div class="between" style="font-size:13px;">
+          <span class="muted">Микрофон</span>
+          <button id="toggle-voice-mode" type="button" class="btn btn-sm">Рация</button>
+        </div>
+
+        <div class="stack-sm" style="margin-top:6px; padding-top:8px; border-top:1px solid var(--border-subtle);">
+          <div class="between" style="font-size:12px;">
+            <span class="muted">Голос озвучки</span>
+            <button id="voice-test-btn" type="button" class="btn btn-sm" style="padding:3px 8px; font-size:11px;">Тест</button>
+          </div>
+          <select id="voice-select" class="select" style="width:100%; font-size:12px; padding:5px 6px;" aria-label="Голос озвучки">
+            <option value="auto">Авто (мужской)</option>
+          </select>
+          <div class="between" style="font-size:12px;">
+            <span class="muted">Тон</span>
+            <span id="voice-pitch-val" class="mono">0.76</span>
+          </div>
+          <input id="voice-pitch" type="range" min="0.5" max="1.15" step="0.05" value="0.76" style="width:100%; accent-color:var(--text-primary);" aria-label="Тон голоса">
+          <button id="open-settings-btn" type="button" class="btn btn-sm" style="margin-top:4px; width:100%;">⚙ Настройки и копия</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="mobile-header">
+        <div class="row" style="gap:8px;">
+          <div class="brand-mark" style="width:30px;height:30px;"><img src="logo.png" alt="Символ шахмат вслепую"></div>
+          <strong style="font-size:13px;">Самоучитель игры вслепую</strong>
+          <span id="mobile-pct" class="badge mono">0%</span>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button id="mobile-tts-btn" type="button" class="btn btn-sm">Голос: Вкл</button>
+          <button id="mobile-settings-btn" type="button" class="btn btn-sm" aria-label="Настройки">⚙</button>
+        </div>
+      </header>
+
+      <main id="view-root" class="main-content" tabindex="-1"></main>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Разделы"></nav>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div id="settings-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card stack-md">
+      <div class="between">
+        <h2 id="settings-modal-title" class="card-title" style="margin:0;">Настройки и резервная копия</h2>
+        <button id="close-settings-btn" type="button" class="btn btn-sm">Закрыть</button>
+      </div>
+
+      <div class="card-subtle stack-sm">
+        <div class="eyebrow">Оформление и звук</div>
+        <div class="between">
+          <span>Монохромная тема</span>
+          <button id="m-theme-toggle" type="button" class="btn btn-sm">Светлая</button>
+        </div>
+        <div class="between">
+          <span>Звуковые эффекты (SFX)</span>
+          <button id="m-sfx-toggle" type="button" class="btn btn-sm">Вкл</button>
+        </div>
+        <div class="between">
+          <span>Голосовая озвучка (TTS)</span>
+          <button id="m-tts-toggle" type="button" class="btn btn-sm">Вкл</button>
+        </div>
+        <div class="between">
+          <span>Режим микрофона</span>
+          <button id="m-voice-mode-toggle" type="button" class="btn btn-sm">Рация</button>
+        </div>
+      </div>
+
+      <div class="card-subtle stack-sm">
+        <div class="between">
+          <div class="eyebrow">Голос озвучки</div>
+          <button id="m-voice-test" type="button" class="btn btn-sm">Проверить</button>
+        </div>
+        <select id="m-voice-select" class="select" aria-label="Выбор голоса озвучки">
+          <option value="auto">Авто (мужской)</option>
+        </select>
+        <div class="between" style="font-size:13px;">
+          <span class="muted">Тон голоса</span>
+          <span id="m-voice-pitch-val" class="mono">0.76</span>
+        </div>
+        <input id="m-voice-pitch" type="range" min="0.5" max="1.15" step="0.05" value="0.76" style="width:100%; accent-color:var(--text-primary);" aria-label="Тон голоса в настройках">
+        <div class="between" style="font-size:13px;">
+          <span class="muted">Скорость речи</span>
+          <span id="m-voice-rate-val" class="mono">0.98</span>
+        </div>
+        <input id="m-voice-rate" type="range" min="0.7" max="1.35" step="0.02" value="0.98" style="width:100%; accent-color:var(--text-primary);" aria-label="Скорость речи">
+      </div>
+
+      <div class="card-subtle stack-sm">
+        <div class="eyebrow">Личный словарь микрофона</div>
+        <div class="muted" style="font-size:12px;">Если распознавание путает слово (например «би четыре» → «b4»), закрепите подстановку:</div>
+        <div class="row" style="gap:6px;">
+          <input id="alias-from" class="input" style="flex:1; min-width:110px; font-size:13px;" placeholder="Услышано (напр. би четыре)">
+          <input id="alias-to" class="input" style="width:92px; font-size:13px;" placeholder="b4">
+          <button id="alias-add" type="button" class="btn btn-sm btn-primary">Добавить</button>
+        </div>
+        <div id="alias-list" class="stack-sm"></div>
+      </div>
+
+      <div class="card-subtle stack-sm">
+        <div class="eyebrow">Резервная копия прогресса (JSON)</div>
+        <div class="row">
+          <button id="backup-download" type="button" class="btn btn-sm btn-primary">Скачать JSON</button>
+          <button id="backup-copy" type="button" class="btn btn-sm">Скопировать</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Загрузить файл
+            <input id="backup-file" type="file" accept=".json,application/json" style="display:none;">
+          </label>
+        </div>
+        <textarea id="backup-text" rows="3" placeholder="Вставьте JSON резервной копии сюда или нажмите «Скачать JSON»..." style="width:100%; font-family:var(--font-mono); font-size:12px; padding:8px; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--text-primary);"></textarea>
+        <div class="between">
+          <button id="backup-import-btn" type="button" class="btn btn-sm">Импортировать из текста</button>
+          <span id="backup-status" class="muted" style="font-size:12px;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
